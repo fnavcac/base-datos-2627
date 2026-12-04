@@ -25,17 +25,17 @@ CREATE TABLE IF NOT EXISTS tipos_datos_num (
     goles_afavor TINYINT UNSIGNED,
     goles_encontra TINYINT UNSIGNED,
     num_habitantes INT UNSIGNED,
-    humedad DECIMAL(3,2),
-    precipitaciones DECIMAL(6,2),
-    temperatura_maxima DECIMAL(5,2),
-    temperatura_minima DECIMAL(5,2),
+    humedad FLOAT(4,3), -- Por decreto, los tantos por ciento se almacenan como esto
+    precipitaciones TINYINT UNSIGNED,
+    temperatura_maxima FLOAT(5,2),
+    temperatura_minima FLOAT(5,2),
     velocidad_viento SMALLINT UNSIGNED,
-    altura MEDIUMINT UNSIGNED,
-    precio DECIMAL(10,2),
+    altura SMALLINT UNSIGNED,
+    precio DECIMAL(10,2), -- Por decreto el precio, sueldo, saldo y demas es DECIMAL(10,2)
     sueldo DECIMAL(10,2),
-    seno DOUBLE,
-    coseno DOUBLE,
-    tangente DOUBLE
+    seno DOUBLE(30,29),
+    coseno DOUBLE(30,29),
+    tangente SMALLINT UNSIGNED
 ) ENGINE=InnoDB;
 
 -- Ejercicio 5. Añadir al menos tres registros en la tabla anterior y comprobar que los datos se han añadido correctamente. El primer registro tendrá valores máximos, el segundo valores intermedios y el tercero valores mínimos.
