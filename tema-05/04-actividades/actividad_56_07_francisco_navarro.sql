@@ -21,7 +21,7 @@ CREATE TABLE IF NOT EXISTS alumnos(
     provincia VARCHAR(20),
     nacionalidad VARCHAR(20),
     telefono VARCHAR(13),
-    email VARCHAR(60)
+    email VARCHAR(40)
 ) ENGINE=InnoDB;
 
 
