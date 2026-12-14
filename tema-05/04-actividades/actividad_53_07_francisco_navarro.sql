@@ -2,7 +2,7 @@
 -- Francisco Rubén Navarro Cáceres
 -- Fecha: 3/12
 
--- Ejercicio 1. Borrar la base de datos si existe tipos_datos.
+-- Ejercicio 1. Borrar la batipos_datos_numse de datos si existe tipos_datos.
 DROP DATABASE IF EXISTS tipos_datos;
 
 
