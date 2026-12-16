@@ -13,7 +13,7 @@ CREATE DATABASE IF NOT EXISTS taller;
 USE taller;
 
 -- 4. Creamos la tabla máquinas
-DROP TABLE IF EXISTS maquinas;
+DROP TABLE IF EXISTS maquina;
 
 CREATE TABLE IF NOT EXISTS maquina(
 	id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -69,6 +69,45 @@ CREATE TABLE IF NOT EXISTS empleados(
     
 );
 
+-- 9. Creamos la tabla maquina_utiliza_taller
+DROP TABLE IF EXISTS maquina_utiliza_taller;
+
+CREATE TABLE IF NOT EXISTS maquina_utiliza_taller(
+	taller_id INT UNSIGNED NOT NULL,
+    maquina_id INT UNSIGNED NOT NULL,
+    inicio DATETIME,
+    fin DATETIME,
+    -- tiempo es derivado
+    tiempo TIME,
+    
+    CONSTRAINT pk_maquina_utiliza_taller
+		PRIMARY KEY (taller_id, maquina_id)
+);
+
+-- 10. Creamos la tabla partes_produccion_talleres
+DROP TABLE IF EXISTS partes_produccion_talleres;
+
+CREATE TABLE IF NOT EXISTS partes_produccion_talleres(
+	taller_id INT UNSIGNED NOT NULL,
+    parte_produccion_id INT UNSIGNED NOT NULL,
+    
+    CONSTRAINT pk_partes_produccion_talleres
+		PRIMARY KEY (taller_id, parte_produccion_id)
+);
+
+-- 11. Creamos la tabla fabrica
+DROP TABLE IF EXISTS fabrica;
+
+CREATE TABLE IF NOT EXISTS fabrica(
+	parte_produccion_id INT UNSIGNED NOT NULL,
+    articulo_id INT UNSIGNED NOT NULL,
+    tiempo TIME,
+    cantidad INT,
+    
+    CONSTRAINT pk_fabrica
+		PRIMARY KEY (parte_produccion_id, articulo_id)
+);
+
 -- Ponemos todas las FK al final
 -- CONSTRAINT
 ALTER TABLE talleres
@@ -79,4 +118,34 @@ ADD CONSTRAINT fk_talleres_jefe_id
 ALTER TABLE empleados
 ADD CONSTRAINT fk_empleados_taller_id
     FOREIGN KEY (taller_id) REFERENCES talleres (id)
+    ON DELETE RESTRICT ON UPDATE CASCADE;
+    
+ALTER TABLE maquina_utiliza_taller
+ADD CONSTRAINT fk_maquina_utiliza_taller_taller_id
+	FOREIGN KEY (taller_id) REFERENCES talleres (id)
+    ON DELETE RESTRICT ON UPDATE CASCADE;
+    
+ALTER TABLE maquina_utiliza_taller
+ADD CONSTRAINT fk_maquina_utiliza_taller_maquina_id
+	FOREIGN KEY (maquina_id) REFERENCES maquina (id)
+    ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE partes_produccion_talleres
+ADD CONSTRAINT fk_partes_produccion_talleres_taller_id
+	FOREIGN KEY (taller_id) REFERENCES talleres (id)
+    ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE partes_produccion_talleres
+ADD CONSTRAINT fk_partes_produccion_talleres_parte_produccion_id
+	FOREIGN KEY (parte_produccion_id) REFERENCES parte_produccion (id)
+    ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE fabrica
+ADD CONSTRAINT fk_fabrica_parte_produccion_id
+	FOREIGN KEY (parte_produccion_id) REFERENCES parte_produccion (id)
+    ON DELETE RESTRICT ON UPDATE CASCADE;
+
+ALTER TABLE fabrica
+ADD CONSTRAINT fk_fabrica_articulo_id
+	FOREIGN KEY (articulo_id) REFERENCES articulo (id)
     ON DELETE RESTRICT ON UPDATE CASCADE;
